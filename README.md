@@ -20,6 +20,7 @@ El sitio se publica con GitHub Pages desde la rama `main`. Cada cambio que se su
 ├── assets/
 │   ├── logo.png     # Logo del semillero
 │   └── icono.png    # Icono (favicon y barra de navegación)
+├── LICENSE          # Licencia MIT
 ├── .nojekyll        # Le dice a GitHub Pages que sirva los archivos tal cual
 └── README.md
 ```
@@ -59,6 +60,10 @@ Recomendaciones:
 - Las imágenes nuevas deben llevar `alt` con una descripción; si son decorativas, `alt=""`.
 - Optimiza las imágenes antes de subirlas (por ejemplo con [Squoosh](https://squoosh.app/)); fotos de menos de 300 KB cargan bien en celular.
 - La versión 2 tiene un recuadro reservado para la foto del grupo: guárdala como `assets/grupo.jpg` y reemplaza el recuadro por la etiqueta `<img>` indicada en el propio HTML.
+
+## Licencia
+
+El código se publica con licencia [MIT](LICENSE). El logo y el nombre MathSiCA identifican al semillero: si reutilizas el código para otro proyecto, reemplázalos por los tuyos.
 
 ## Créditos
 
