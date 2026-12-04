@@ -4,7 +4,10 @@ Sitio web del semillero de investigación **MathSiCA** (Matemáticas, Simulació
 
 ## Ver el sitio
 
-<https://catalina-rua.github.io/mathsica-web/>
+| Versión | Enlace |
+|---|---|
+| Principal | <https://catalina-rua.github.io/mathsica-web/> |
+| Versión 2 | <https://catalina-rua.github.io/mathsica-web/index-v2.html> |
 
 El sitio se publica con GitHub Pages desde la rama `main`. Cada cambio que se sube a `main` se publica solo, en uno o dos minutos.
 
@@ -12,7 +15,8 @@ El sitio se publica con GitHub Pages desde la rama `main`. Cada cambio que se su
 
 ```
 .
-├── index.html       # Página del semillero
+├── index.html       # Página principal del semillero
+├── index-v2.html    # Versión 2 (diseño alternativo)
 ├── assets/
 │   ├── logo.png     # Logo del semillero
 │   └── icono.png    # Icono (favicon y barra de navegación)
@@ -21,7 +25,7 @@ El sitio se publica con GitHub Pages desde la rama `main`. Cada cambio que se su
 └── README.md
 ```
 
-Es una página HTML estática: no hay que compilar ni instalar nada. El CSS y el JavaScript están dentro de `index.html`.
+Son páginas HTML estáticas: no hay que compilar ni instalar nada. El CSS y el JavaScript están dentro de cada archivo.
 
 Dependencias externas, cargadas desde CDN:
 

@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathSiCA, semillero de investigación de la Universidad de Nariño</title>
+<meta name="description" content="MathSiCA: semillero de Matemáticas, Simulación Computacional y Aplicaciones de la Universidad de Nariño. Investiga desde el primer semestre.">
+<link rel="icon" type="image/png" href="assets/icono.png">
+<link rel="apple-touch-icon" href="assets/icono.png">
+<meta name="theme-color" content="#fcfdfd">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="MathSiCA">
+<meta property="og:title" content="MathSiCA, semillero de investigación de la Universidad de Nariño">
+<meta property="og:url" content="https://catalina-rua.github.io/mathsica-web/index-v2.html">
+<meta property="og:image" content="https://catalina-rua.github.io/mathsica-web/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<style>
+  :root{
+    --paper:#fcfdfd;
+    --grid:#dfe9ee;
+    --ink:#263434;
+    --ink-muted:#55666a;
+    /* Un color por cuadro del logo */
+    --mate:#aec4cf;        /* π: teoría matemática */
+    --modelo:#f0c45f;      /* curva: modelación */
+    --vida:#c3d6c0;        /* ADN: biología (tinte claro, texto en tinta) */
+    --vida-fuerte:#4f6e4d; /* versión oscura para líneas y texto */
+    --compu:#f4c4b0;       /* portátil: computación (tinte claro) */
+    --compu-fuerte:#b5532f;
+
+    --font:"Recursive", "Segoe UI", system-ui, sans-serif;
+    --step--1:.889rem; --step-0:1.125rem; --step-1:1.5rem; --step-2:2rem; --step-3:2.67rem; --step-4:3.55rem;
+    --r-sm:12px; --r-lg:28px;
+    --line:3px solid var(--ink);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:80px}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font); font-size:var(--step-0); line-height:1.6;
+    font-variation-settings:"CASL" 0, "MONO" 0;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; height:auto; display:block}
+  a{color:inherit}
+  h1,h2,h3{margin:0; line-height:1.08; font-weight:850; font-variation-settings:"CASL" .55; letter-spacing:-.01em}
+  h2{font-size:clamp(2rem, 4.4vw, var(--step-4)); max-width:18ch}
+  h3{font-size:var(--step-1); font-weight:750}
+  p{margin:0 0 1em; max-width:62ch}
+  .wrap{width:min(1160px, 100% - 40px); margin-inline:auto}
+  .band{padding:104px 0}
+  .intro{color:var(--ink-muted); font-size:var(--step-0); margin-top:18px}
+  .hand{font-variation-settings:"CASL" 1; font-style:oblique 12deg}
+  .grid-paper{
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:28px 28px;
+  }
+
+  /* Foco visible para teclado */
+  :focus-visible{outline:3px solid var(--ink); outline-offset:3px; box-shadow:0 0 0 7px var(--modelo); border-radius:6px}
+
+  /* Espacios por completar (se llenan desde CONFIG al final del archivo) */
+  .slot{
+    display:inline-block; background:#fff8dc; border:2px dashed #9a7a12; border-radius:8px;
+    padding:1px 8px; color:#5c4700; font-size:.95em; font-variation-settings:"CASL" 1;
+  }
+
+  /* ---------- Botones ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; min-height:52px;
+    padding:12px 26px; border-radius:999px; border:var(--line); font:inherit; font-weight:750;
+    text-decoration:none; cursor:pointer; transition:background .15s, color .15s, transform .15s;
+  }
+  .btn-main{background:var(--ink); color:#fff}
+  .btn-main:hover{background:var(--modelo); color:var(--ink)}
+  .btn-alt{background:transparent}
+  .btn-alt:hover{background:var(--mate)}
+  .btn:active{transform:scale(.97)}
+
+  /* ---------- Navegación ---------- */
+  .nav{position:sticky; top:0; z-index:40; background:rgba(252,253,253,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--grid)}
+  .nav .wrap{display:flex; align-items:center; justify-content:space-between; height:72px}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:850; font-size:1.3rem; font-variation-settings:"CASL" .55}
+  .brand img{width:38px}
+  .nav ul{display:flex; align-items:center; gap:4px; list-style:none; margin:0; padding:0}
+  .nav ul a{display:block; text-decoration:none; padding:10px 14px; border-radius:999px; font-weight:600}
+  .nav ul a:hover{background:var(--grid)}
+  .nav ul a[aria-current="true"]{background:var(--grid)}
+  .nav ul .btn{min-height:44px; padding:8px 20px; margin-left:8px}
+  .nav ul .btn:hover{background:var(--modelo)}
+  .menu-btn{display:none; min-height:44px; padding:6px 16px; border:var(--line); border-radius:999px; background:none; font:inherit; font-weight:700; cursor:pointer}
+
+  /* ---------- Portada ---------- */
+  .hero{padding:64px 0 88px; border-bottom:var(--line)}
+  .hero .wrap{display:grid; grid-template-columns:1fr 1.05fr; gap:40px; align-items:center}
+  .hero h1{font-size:clamp(2.7rem, 6.4vw, 5rem); font-weight:900; max-width:11ch}
+  .hero .lede{font-size:var(--step-1); line-height:1.4; margin:24px 0 10px; max-width:26ch; font-weight:500}
+  .hero .who{color:var(--ink-muted)}
+  .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+  .curve-fig{margin:0; background:#fff; border:var(--line); border-radius:var(--r-lg); padding:10px; box-shadow:10px 10px 0 var(--modelo)}
+  .curve-fig svg{width:100%; height:auto; display:block}
+  .curve-fig figcaption{font-size:var(--step--1); color:var(--ink-muted); padding:4px 12px 8px}
+  .axis{stroke:var(--ink); stroke-width:2.5; fill:none}
+  .axis-label{font-family:var(--font); font-size:17px; fill:var(--ink-muted); font-variation-settings:"CASL" 1}
+  .growth{fill:none; stroke:var(--ink); stroke-width:6; stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:1; stroke-dashoffset:1; animation:draw 1.8s .25s cubic-bezier(.6,.1,.3,1) forwards}
+  .note{opacity:0; animation:appear .5s forwards}
+  .note text{font-family:var(--font); font-size:19px; fill:var(--ink); font-variation-settings:"CASL" 1; font-weight:600}
+  .note .lead-line{stroke:var(--ink); stroke-width:1.8; fill:none; stroke-dasharray:4 4}
+  .note circle{stroke:var(--ink); stroke-width:3}
+  .n1{animation-delay:.7s} .n2{animation-delay:1.3s} .n3{animation-delay:1.9s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes appear{to{opacity:1}}
+
+  /* ---------- Qué hacemos: el 2×2 del logo ---------- */
+  .quad{
+    display:grid; grid-template-columns:1fr 1fr; gap:var(--line-w, 4px); background:var(--ink);
+    border:4px solid var(--ink); border-radius:var(--r-lg); overflow:hidden; margin-top:48px
+  }
+  .quad article{padding:40px 40px 36px; display:grid; grid-template-columns:72px 1fr; gap:6px 24px; align-content:start}
+  .quad .ico{grid-row:span 3; width:72px; height:72px; border:3px solid var(--ink); border-radius:18px; display:grid; place-items:center; background:rgba(255,255,255,.5)}
+  .quad .ico svg{width:44px; height:44px}
+  .quad .area{font-weight:650; font-size:var(--step--1)}
+  .quad h3{font-size:clamp(1.5rem, 2.6vw, 2rem); font-weight:850; font-variation-settings:"CASL" .55}
+  .quad p{margin:8px 0 0; font-size:1.02rem}
+  .q-mate{background:var(--mate)}
+  .q-modelo{background:var(--modelo)}
+  .q-vida{background:var(--vida)}
+  .q-compu{background:var(--compu)}
+
+  /* ---------- Mini-lab ---------- */
+  .lab{border-block:var(--line)}
+  .lab .wrap{display:grid; grid-template-columns:.85fr 1.15fr; gap:48px; align-items:start}
+  .presets{display:flex; flex-direction:column; gap:10px; margin-top:28px}
+  .preset{
+    text-align:left; min-height:56px; padding:12px 18px; border:var(--line); border-radius:16px; background:#fff;
+    font:inherit; font-weight:650; cursor:pointer; display:flex; align-items:center; gap:14px
+  }
+  .preset span[aria-hidden]{font-size:1.4rem}
+  .preset:hover{background:var(--grid)}
+  .preset[aria-pressed="true"]{background:var(--ink); color:#fff}
+  .panel{background:#fff; border:var(--line); border-radius:var(--r-lg); overflow:hidden}
+  .panel-head{padding:18px 22px 0}
+  .panel-head h3{font-size:var(--step-1)}
+  .result{margin:8px 0 0; color:var(--ink-muted); min-height:3.2em}
+  canvas{display:block; width:100%; height:300px}
+  .key{display:flex; flex-wrap:wrap; gap:18px; padding:0 22px; font-size:var(--step--1); color:var(--ink-muted)}
+  .key i{display:inline-block; width:24px; height:0; border-top:4px solid; vertical-align:middle; margin-right:8px}
+  .controls{padding:18px 22px 6px; display:grid; gap:18px}
+  .controls label{display:flex; justify-content:space-between; gap:12px; font-weight:650}
+  .controls output{font-variation-settings:"MONO" 1; font-weight:500}
+  input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:32px; background:transparent; margin:4px 0 0; cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:8px; background:var(--grid); border-radius:99px; border:2px solid var(--ink)}
+  input[type=range]::-moz-range-track{height:8px; background:var(--grid); border-radius:99px; border:2px solid var(--ink)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:28px; height:28px; margin-top:-12px; border-radius:50%; background:var(--modelo); border:3px solid var(--ink)}
+  input[type=range]::-moz-range-thumb{width:24px; height:24px; border-radius:50%; background:var(--modelo); border:3px solid var(--ink)}
+  details{border-top:2px dashed var(--grid); margin-top:10px; padding:14px 22px 22px}
+  summary{cursor:pointer; font-weight:750; min-height:44px; display:flex; align-items:center; gap:10px; list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+"; display:grid; place-items:center; width:28px; height:28px; border:2px solid var(--ink); border-radius:50%; font-weight:850; transition:transform .2s}
+  details[open] summary::before{transform:rotate(45deg)}
+  .eq{font-variation-settings:"MONO" 1; font-size:1.05rem; background:var(--paper); border:2px solid var(--ink); border-radius:var(--r-sm); padding:10px 14px; display:inline-block; margin:6px 0 14px}
+  .check{display:flex; align-items:center; gap:12px; font-weight:600; min-height:44px; cursor:pointer}
+  .check input{width:24px; height:24px; accent-color:var(--ink)}
+
+  /* ---------- Proyectos ---------- */
+  .projects{list-style:none; margin:44px 0 0; padding:0; border-top:var(--line)}
+  .projects li{display:grid; grid-template-columns:160px 1fr; gap:24px; padding:26px 0; border-bottom:1px solid var(--grid); align-items:baseline}
+  .tag{display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:var(--step--1)}
+  .tag::before{content:""; width:14px; height:14px; border-radius:4px; border:2px solid var(--ink); background:var(--c)}
+
+  /* ---------- Equipo ---------- */
+  .team .wrap{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center}
+  .photo-slot{
+    aspect-ratio:4/3; border:3px dashed var(--ink); border-radius:var(--r-lg); display:grid; place-items:center; text-align:center;
+    padding:24px; color:var(--ink-muted); background:var(--paper); font-variation-settings:"CASL" 1
+  }
+  .photo-slot svg{width:56px; height:56px; margin:0 auto 10px}
+  .people{list-style:none; padding:0; margin:28px 0}
+  .people li{display:flex; gap:18px; align-items:center; padding:14px 0}
+  .avatar{flex:none; width:72px; height:72px; border-radius:50%; border:var(--line); display:grid; place-items:center; font-weight:850; font-size:1.4rem; overflow:hidden}
+  .avatar img{width:100%; height:100%; object-fit:cover}
+  .people strong{display:block; font-size:var(--step-1); line-height:1.2; font-variation-settings:"CASL" .55}
+  .people small{color:var(--ink-muted); font-size:1rem}
+  .programs{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; padding:0; list-style:none}
+  .programs li{border:2px solid var(--ink); border-radius:999px; padding:6px 16px; font-weight:650; background:var(--c)}
+
+  /* ---------- Únete ---------- */
+  .join{background:var(--modelo); border-top:var(--line)}
+  .join h2{max-width:none}
+  .steps{list-style:none; counter-reset:paso; margin:48px 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:0}
+  .steps li{counter-increment:paso; position:relative; padding:0 28px 0 0}
+  .steps li::before{
+    content:counter(paso); display:grid; place-items:center; width:56px; height:56px; border-radius:50%;
+    background:var(--ink); color:#fff; font-weight:850; font-size:1.5rem; margin-bottom:18px; position:relative; z-index:1
+  }
+  .steps li::after{content:""; position:absolute; top:27px; left:56px; right:0; border-top:3px dashed var(--ink)}
+  .steps li:last-child::after{display:none}
+  .steps h3{margin-bottom:8px}
+  .steps p{margin:0}
+  .join-cta{display:flex; flex-wrap:wrap; align-items:center; gap:28px; padding-top:36px; border-top:var(--line)}
+  .join-cta .btn-main{font-size:1.25rem; min-height:64px; padding:14px 34px}
+  .join-cta .btn-main:hover{background:#fff}
+  .contact{display:flex; flex-wrap:wrap; gap:8px 28px; margin:0; padding:0; list-style:none}
+  .contact b{font-weight:750; margin-right:6px}
+
+  /* ---------- Pie ---------- */
+  footer{background:var(--ink); color:#e8eef0; padding:48px 0}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:24px 48px; align-items:center; justify-content:space-between}
+  footer .brand{color:#fff}
+  footer .brand img{background:#fff; border-radius:10px; padding:3px}
+  footer p{margin:0; max-width:60ch; font-size:var(--step--1); color:#c8d3d6}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .growth{animation:none; stroke-dashoffset:0}
+    .note{animation:none; opacity:1}
+  }
+
+  @media (max-width:960px){
+    .hero .wrap, .lab .wrap, .team .wrap{grid-template-columns:1fr}
+    .curve-fig{max-width:640px}
+    .quad article{padding:30px 26px; grid-template-columns:1fr}
+    .quad .ico{grid-row:auto; margin-bottom:12px}
+  }
+  @media (max-width:720px){
+    .band{padding:72px 0}
+    .menu-btn{display:block}
+    .nav ul{position:absolute; top:72px; left:0; right:0; flex-direction:column; align-items:stretch; padding:12px 20px 20px; background:var(--paper); border-bottom:var(--line); display:none}
+    .nav ul.open{display:flex}
+    .nav ul .btn{margin:8px 0 0}
+    .quad{grid-template-columns:1fr}
+    .projects li{grid-template-columns:1fr; gap:8px}
+    .steps{grid-template-columns:1fr; gap:32px}
+    .steps li::after{display:none}
+    .curve-fig{box-shadow:6px 6px 0 var(--modelo)}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="assets/icono.png" alt="" width="256" height="229">MathSiCA</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul id="menu">
+      <li><a href="#que-hacemos">Qué hacemos</a></li>
+      <li><a href="#prueba">Prueba un modelo</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+      <li><a class="btn btn-main" href="#unete" data-inscripcion>Inscríbete</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= PORTADA ================= -->
+<header class="hero grid-paper" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Investiga desde el primer semestre.</h1>
+      <p class="lede">MathSiCA es el semillero de Matemáticas, Simulación Computacional y Aplicaciones de la Universidad de Nariño.</p>
+      <p class="who">Para estudiantes de Licenciatura en Matemáticas, Biología y Física que quieren hacer preguntas, modelarlas y programarlas en equipo.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="#unete" data-inscripcion>Inscríbete al semillero</a>
+        <a class="btn btn-alt" href="#que-hacemos">Ver qué hacemos</a>
+      </div>
+    </div>
+
+    <figure class="curve-fig">
+      <svg viewBox="0 0 600 460" role="img" aria-labelledby="curveTitle">
+        <title id="curveTitle">Curva de crecimiento en forma de S: en el primer semestre llegas con preguntas, luego aprendes a modelar y programar, y al final presentas tu primera investigación.</title>
+        <!-- ejes -->
+        <path class="axis" d="M70 30 V400 H580"/>
+        <path class="axis" d="M62 42 L70 28 L78 42 M566 392 L580 400 L566 408"/>
+        <text class="axis-label" x="578" y="432" text-anchor="end">semestres</text>
+        <text class="axis-label" transform="translate(48 400) rotate(-90)">lo que sabes hacer</text>
+        <!-- la curva del logo: un modelo logístico -->
+        <path class="growth" pathLength="1" d="M70.0,387.8 L78.2,387.4 L86.3,386.9 L94.5,386.4 L102.7,385.8 L110.8,385.1 L119.0,384.3 L127.2,383.3 L135.3,382.2 L143.5,380.8 L151.7,379.3 L159.8,377.4 L168.0,375.3 L176.2,372.8 L184.3,369.9 L192.5,366.6 L200.7,362.7 L208.8,358.3 L217.0,353.3 L225.2,347.6 L233.3,341.2 L241.5,334.0 L249.7,326.0 L257.8,317.1 L266.0,307.5 L274.2,297.1 L282.3,286.0 L290.5,274.3 L298.7,262.1 L306.8,249.5 L315.0,236.8 L323.2,224.1 L331.3,211.5 L339.5,199.3 L347.7,187.6 L355.8,176.5 L364.0,166.1 L372.2,156.5 L380.3,147.6 L388.5,139.6 L396.7,132.4 L404.8,126.0 L413.0,120.3 L421.2,115.3 L429.3,110.9 L437.5,107.0 L445.7,103.7 L453.8,100.8 L462.0,98.3 L470.2,96.2 L478.3,94.3 L486.5,92.8 L494.7,91.4 L502.8,90.3 L511.0,89.3 L519.2,88.5 L527.3,87.8 L535.5,87.2 L543.7,86.7 L551.8,86.2 L560.0,85.8"/>
+        <g class="note n1">
+          <path class="lead-line" d="M129 372 L129 226"/>
+          <circle cx="129" cy="383" r="11" fill="#aec4cf"/>
+          <text x="92" y="186">Semestre 1:</text>
+          <text x="92" y="210">llegas con preguntas</text>
+        </g>
+        <g class="note n2">
+          <path class="lead-line" d="M326 244 L346 262"/>
+          <circle cx="315" cy="237" r="11" fill="#f0c45f"/>
+          <text x="350" y="282">aprendes a modelar</text>
+          <text x="350" y="306">y a programar</text>
+        </g>
+        <g class="note n3">
+          <path class="lead-line" d="M480 86 L462 70"/>
+          <circle cx="491" cy="92" r="11" fill="#c3d6c0"/>
+          <text x="456" y="44" text-anchor="end">presentas tu primera</text>
+          <text x="456" y="68" text-anchor="end">investigación</text>
+        </g>
+      </svg>
+      <figcaption>Es la misma curva del logo: un modelo logístico. Abajo puedes jugar con ella.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- ================= QUÉ HACEMOS ================= -->
+<section class="band" id="que-hacemos">
+  <div class="wrap">
+    <h2>Cuatro preguntas, un mismo semillero.</h2>
+    <p class="intro">Cada cuadro del logo es una forma de hacer ciencia. En MathSiCA trabajas las cuatro, junto a compañeros de otras carreras.</p>
+
+    <div class="quad">
+      <article class="q-mate">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M7 12c2-3 5-4 9-4h18"/><path d="M15 8c0 9-2 18-6 24"/><path d="M27 8c-1 8 0 17 3 22 1 2 4 2 5-1"/></svg></div>
+        <span class="area">Teoría matemática</span>
+        <h3>¿Por qué funciona?</h3>
+        <p>Entender las ideas de fondo y aprender a argumentarlas con rigor.</p>
+      </article>
+      <article class="q-modelo">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M8 5v30"/><path d="M4 31h32"/><path d="M8 30c10 0 14-4 18-14 2-5 5-8 9-9"/></svg></div>
+        <span class="area">Modelación y aplicaciones</span>
+        <h3>¿Cómo lo escribo en ecuaciones?</h3>
+        <p>Pasar un fenómeno real, como el movimiento, el crecimiento o un contagio, a un modelo matemático.</p>
+      </article>
+      <article class="q-vida">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30,4 L29.2,6 L27.1,8 L23.8,10 L20,12 L16.2,14 L12.9,16 L10.8,18 L10,20 L10.8,22 L12.9,24 L16.2,26 L20,28 L23.8,30 L27.1,32 L29.2,34 L30,36"/><path d="M10,4 L10.8,6 L12.9,8 L16.2,10 L20,12 L23.8,14 L27.1,16 L29.2,18 L30,20 L29.2,22 L27.1,24 L23.8,26 L20,28 L16.2,30 L12.9,32 L10.8,34 L10,36"/><path stroke-width="2.4" d="M13.4 7H26.6M13.4 17H26.6M13.4 23H26.6M13.4 33H26.6"/></svg></div>
+        <span class="area">Biología y física</span>
+        <h3>¿Qué está pasando ahí afuera?</h3>
+        <p>Las preguntas vienen de la naturaleza. La biología y la física les dan sentido a los modelos.</p>
+      </article>
+      <article class="q-compu">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"><rect x="8" y="7" width="24" height="17" rx="2"/><path d="M4 32l4-6h24l4 6z"/></svg></div>
+        <span class="area">Simulación computacional</span>
+        <h3>¿Qué pasa si cambio esto?</h3>
+        <p>Programar el modelo, mover sus parámetros y ver los resultados en una gráfica.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRUEBA UN MODELO ================= -->
+<section class="band lab grid-paper" id="prueba">
+  <div class="wrap">
+    <div>
+      <h2>Prueba un modelo.</h2>
+      <p class="intro">Elige una pregunta y mueve los controles. Así se ve una idea típica del semillero: una pregunta de biología, un modelo matemático y una simulación en el computador.</p>
+      <div class="presets" role="group" aria-label="Elige una pregunta">
+        <button class="preset" data-preset="bacterias" aria-pressed="true"><span aria-hidden="true">🧫</span>¿Cuántas bacterias caben en una caja de Petri?</button>
+        <button class="preset" data-preset="truchas" aria-pressed="false"><span aria-hidden="true">🐟</span>¿Cuántas truchas soporta un estanque en La Cocha?</button>
+        <button class="preset" data-preset="rumor" aria-pressed="false"><span aria-hidden="true">💬</span>¿Qué tan rápido se riega un rumor en la U?</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3 id="labTitle">Bacterias en una caja de Petri</h3>
+        <p class="result" id="result" aria-live="polite"></p>
+      </div>
+      <canvas id="chart" role="img" aria-labelledby="labTitle result"></canvas>
+      <div class="key">
+        <span><i style="border-color:var(--ink)"></i>Modelo</span>
+        <span><i style="border-color:var(--vida-fuerte); border-top-style:dashed"></i>Máximo posible</span>
+        <span id="keyEuler"><i style="border-color:var(--compu-fuerte)"></i>Simulación paso a paso</span>
+      </div>
+      <div class="controls">
+        <div><label for="r">Qué tan rápido crece <output id="rOut"></output></label><input id="r" type="range" min="0.1" max="1.5" step="0.05"></div>
+        <div><label for="K">Cuántos caben como máximo <output id="KOut"></output></label><input id="K" type="range" min="20" max="100" step="1"></div>
+        <div><label for="N0">Cuántos hay al inicio <output id="N0Out"></output></label><input id="N0" type="range" min="1" max="60" step="1"></div>
+      </div>
+      <details>
+        <summary>Ver las matemáticas</summary>
+        <div class="eq">\[\frac{dN}{dt} = rN\left(1-\frac{N}{K}\right)\]</div>
+        <p><b>N</b> es la población, <b>r</b> qué tan rápido crece y <b>K</b> el máximo que soporta el ambiente. Al principio crece casi sin freno; cerca de K, se frena.</p>
+        <p>La línea naranja resuelve el mismo modelo con el método de Euler, avanzando en pasos de tamaño h. Con pasos grandes se aleja de la solución exacta.</p>
+        <label class="check"><input id="euler" type="checkbox" checked> Mostrar la simulación paso a paso</label>
+        <div class="controls" style="padding:8px 0 0">
+          <div><label for="h">Tamaño del paso h <output id="hOut"></output></label><input id="h" type="range" min="0.2" max="3" step="0.1" value="1"></div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROYECTOS ================= -->
+<section class="band" id="proyectos">
+  <div class="wrap">
+    <h2>En qué estamos trabajando.</h2>
+    <p class="intro">Proyectos actuales del semillero y quiénes participan.</p>
+    <ul class="projects">
+      <li>
+        <span class="tag" style="--c:var(--modelo)">Modelación</span>
+        <div><span class="slot">Título del proyecto, quiénes participan y qué pregunta responde</span></div>
+      </li>
+      <li>
+        <span class="tag" style="--c:var(--vida)">Biología</span>
+        <div><span class="slot">Título del proyecto, quiénes participan y qué pregunta responde</span></div>
+      </li>
+      <li>
+        <span class="tag" style="--c:var(--compu)">Simulación</span>
+        <div><span class="slot">Título del proyecto, quiénes participan y qué pregunta responde</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= EQUIPO ================= -->
+<section class="band team grid-paper" id="equipo" style="border-top:3px solid var(--ink)">
+  <div class="wrap">
+    <div class="photo-slot">
+      <div>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M6 15h9l4-6h10l4 6h9v24H6z"/><circle cx="24" cy="26" r="7"/></svg>
+        Aquí va la foto del grupo.<br>Reemplaza este recuadro por<br><code>&lt;img src="assets/grupo.jpg" alt="…"&gt;</code>
+      </div>
+    </div>
+    <div>
+      <h2>Quiénes hacen MathSiCA.</h2>
+      <p class="intro">Un semillero del grupo de investigación ALTENUA, en la Facultad de Ciencias Exactas y Naturales.</p>
+      <ul class="people">
+        <li>
+          <div class="avatar" style="background:var(--modelo)">CR</div>
+          <div><strong>Catalina Rúa</strong><small>Profesora coordinadora. <span class="slot">área de trabajo</span></small></div>
+        </li>
+        <li>
+          <div class="avatar" style="background:var(--mate)">JC</div>
+          <div><strong>John Castillo</strong><small>Profesor coordinador. <span class="slot">área de trabajo</span></small></div>
+        </li>
+      </ul>
+      <p style="margin:0; font-weight:650">Los semilleristas vienen de:</p>
+      <ul class="programs">
+        <li style="--c:var(--mate)">Lic. en Matemáticas</li>
+        <li style="--c:var(--vida)">Biología</li>
+        <li style="--c:var(--modelo)">Física</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÚNETE ================= -->
+<section class="band join" id="unete">
+  <div class="wrap">
+    <h2>¿Te animas? No necesitas saberlo todo.</h2>
+    <p class="intro" style="color:var(--ink)">Si estudias Matemáticas, Biología o Física en la Universidad de Nariño, puedes entrar desde los primeros semestres.</p>
+    <ol class="steps">
+      <li><h3>Inscríbete</h3><p>Llena el formulario con tu nombre, carrera, semestre y lo que te gustaría investigar.</p></li>
+      <li><h3>Ven a una reunión</h3><p>Nos vemos <span data-config="reunion"></span> en <span data-config="lugar"></span>.</p></li>
+      <li><h3>Elige un tema</h3><p>Te sumas a un proyecto o propones el tuyo, con el acompañamiento de los coordinadores.</p></li>
+    </ol>
+    <div class="join-cta">
+      <a class="btn btn-main" href="#unete" data-inscripcion>Inscríbete al semillero</a>
+      <ul class="contact">
+        <li><b>Correo</b><span data-config="correo"></span></li>
+        <li><b>Instagram</b><span data-config="instagram"></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="assets/icono.png" alt="" width="256" height="229">MathSiCA</a>
+    <p>Semillero de investigación en Matemáticas, Simulación Computacional y Aplicaciones. Grupo de investigación ALTENUA, Facultad de Ciencias Exactas y Naturales, Universidad de Nariño, Pasto.</p>
+  </div>
+</footer>
+
+<script>
+  /* ============================================================
+     DATOS DEL SEMILLERO: llena estos campos y la página se actualiza.
+     Lo que quede vacío aparece como un recuadro amarillo "por completar".
+     ============================================================ */
+  const CONFIG = {
+    formulario: "",   // enlace al formulario de inscripción, p. ej. "https://forms.gle/..."
+    correo:     "",   // p. ej. "mathsica@udenar.edu.co"
+    instagram:  "",   // p. ej. "@mathsica.udenar"
+    reunion:    "",   // p. ej. "los jueves a las 4 p. m."
+    lugar:      ""    // p. ej. "el salón 301 del bloque de Ciencias, sede Torobajo"
+  };
+  const PENDIENTE = {correo:"correo del semillero", instagram:"usuario de Instagram", reunion:"día y hora", lugar:"salón y bloque"};
+
+  document.querySelectorAll('[data-config]').forEach(el => {
+    const k = el.dataset.config, v = CONFIG[k];
+    if (!v){ el.innerHTML = `<span class="slot">${PENDIENTE[k]}</span>`; return; }
+    if (k === 'correo') el.innerHTML = `<a href="mailto:${v}">${v}</a>`;
+    else if (k === 'instagram') el.innerHTML = `<a href="https://instagram.com/${v.replace('@','')}" target="_blank" rel="noopener">${v}</a>`;
+    else el.textContent = v;
+  });
+  if (CONFIG.formulario){
+    document.querySelectorAll('[data-inscripcion]').forEach(a => { a.href = CONFIG.formulario; a.target = '_blank'; a.rel = 'noopener'; });
+  }
+
+  /* Menú móvil y sección actual */
+  const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+  menuBtn.addEventListener('click', () => menuBtn.setAttribute('aria-expanded', menu.classList.toggle('open')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
+  const links = [...menu.querySelectorAll('a[href^="#"]:not(.btn)')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.setAttribute('aria-current', l.hash === '#' + e.target.id));
+  }), {rootMargin:'-45% 0px -50% 0px'});
+  ['que-hacemos','prueba','equipo'].forEach(id => spy.observe(document.getElementById(id)));
+
+  /* ============ Prueba un modelo: crecimiento logístico ============ */
+  const PRESETS = {
+    bacterias:{titulo:"Bacterias en una caja de Petri", r:0.9, K:90, N0:3, T:14, unidad:"mil bacterias", tiempo:"horas"},
+    truchas:  {titulo:"Truchas en un estanque de La Cocha", r:0.35, K:70, N0:10, T:30, unidad:"cientos de truchas", tiempo:"meses"},
+    rumor:    {titulo:"Un rumor en la universidad", r:0.8, K:100, N0:1, T:20, unidad:"de cada 100 estudiantes", tiempo:"días"}
+  };
+  let actual = PRESETS.bacterias;
+  const ids = ['r','K','N0','h'];
+  const inp = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+  const euler = document.getElementById('euler');
+  const canvas = document.getElementById('chart'), ctx = canvas.getContext('2d');
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const YMAX = 110;
+
+  function aplicar(nombre){
+    actual = PRESETS[nombre];
+    inp.r.value = actual.r; inp.K.value = actual.K; inp.N0.value = actual.N0;
+    document.getElementById('labTitle').textContent = actual.titulo;
+    document.querySelectorAll('.preset').forEach(b => b.setAttribute('aria-pressed', b.dataset.preset === nombre));
+    draw();
+  }
+
+  function draw(){
+    const v = Object.fromEntries(ids.map(id => [id, parseFloat(inp[id].value)]));
+    const N0 = Math.min(v.N0, v.K - 1);
+    document.getElementById('rOut').textContent = 'r = ' + v.r.toFixed(2);
+    document.getElementById('KOut').textContent = v.K;
+    document.getElementById('N0Out').textContent = N0;
+    document.getElementById('hOut').textContent = v.h.toFixed(1);
+    document.getElementById('keyEuler').style.display = euler.checked ? '' : 'none';
+
+    const T = actual.T;
+    const N = t => v.K / (1 + ((v.K - N0) / N0) * Math.exp(-v.r * t));
+    const t90 = N0 >= 0.9 * v.K ? 0 : Math.log(9 * (v.K - N0) / N0) / v.r;
+    const unidad = actual.unidad, tiempo = actual.tiempo;
+    document.getElementById('result').textContent = t90 <= T
+      ? `Empiezas con ${N0} (${unidad}). En unas ${t90.toFixed(1)} ${tiempo} llegas al 90 % del máximo, ${v.K}, y ahí el crecimiento se frena.`
+      : `Empiezas con ${N0} (${unidad}). Con este ritmo, en ${T} ${tiempo} todavía no llegas cerca del máximo, ${v.K}.`;
+
+    const dpr = devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const p = {l:44, r:18, t:16, b:36};
+    const X = t => p.l + (t / T) * (w - p.l - p.r);
+    const Y = n => h - p.b - (n / YMAX) * (h - p.t - p.b);
+    ctx.clearRect(0, 0, w, h);
+    ctx.font = '13px Recursive, system-ui, sans-serif'; ctx.fillStyle = css('--ink-muted');
+
+    ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1;
+    for (let n = 0; n <= 100; n += 25){ ctx.beginPath(); ctx.moveTo(p.l, Y(n)); ctx.lineTo(w - p.r, Y(n)); ctx.stroke(); ctx.fillText(n, 10, Y(n) + 4); }
+    const paso = T > 20 ? 5 : 2;
+    for (let t = 0; t <= T; t += paso) ctx.fillText(t, X(t) - 4, h - 16);
+    ctx.textAlign = 'right'; ctx.fillText(tiempo, w - p.r, h - 2); ctx.textAlign = 'left';
+
+    ctx.setLineDash([8, 6]); ctx.strokeStyle = css('--vida-fuerte'); ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(p.l, Y(v.K)); ctx.lineTo(w - p.r, Y(v.K)); ctx.stroke(); ctx.setLineDash([]);
+
+    ctx.strokeStyle = css('--ink'); ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.beginPath();
+    for (let i = 0; i <= 300; i++){ const t = i / 300 * T; i ? ctx.lineTo(X(t), Y(N(t))) : ctx.moveTo(X(t), Y(N(t))); }
+    ctx.stroke();
+
+    if (euler.checked){
+      let n = N0; const pts = [[0, n]];
+      for (let t = v.h; t <= T + 1e-9; t += v.h){ n = n + v.h * v.r * n * (1 - n / v.K); pts.push([t, n]); }
+      const clip = n => Math.max(-5, Math.min(YMAX, n));
+      ctx.strokeStyle = css('--compu-fuerte'); ctx.lineWidth = 3; ctx.beginPath();
+      pts.forEach(([t, n], i) => i ? ctx.lineTo(X(t), Y(clip(n))) : ctx.moveTo(X(t), Y(clip(n)))); ctx.stroke();
+      pts.forEach(([t, n]) => { if (n < 0 || n > YMAX) return;
+        ctx.fillStyle = css('--compu-fuerte'); ctx.beginPath(); ctx.arc(X(t), Y(n), 5, 0, Math.PI * 2); ctx.fill(); });
+    }
+  }
+
+  document.querySelectorAll('.preset').forEach(b => b.addEventListener('click', () => aplicar(b.dataset.preset)));
+  ids.forEach(id => inp[id].addEventListener('input', draw));
+  euler.addEventListener('change', draw);
+  addEventListener('resize', draw);
+  aplicar('bacterias');
+  if (document.fonts) document.fonts.ready.then(draw);
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.renderMathInElement) renderMathInElement(document.body, {
+      delimiters: [{left:'\\(', right:'\\)', display:false}, {left:'\\[', right:'\\]', display:true}],
+      throwOnError: false
+    });
+  });
+</script>
+</body>
+</html>
