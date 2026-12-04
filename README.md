@@ -4,10 +4,7 @@ Sitio web del semillero de investigación **MathSiCA** (Matemáticas, Simulació
 
 ## Ver el sitio
 
-| Versión | Enlace |
-|---|---|
-| Versión 1 | <https://catalina-rua.github.io/mathsica-web/> |
-| Versión 2 | <https://catalina-rua.github.io/mathsica-web/index-v2.html> |
+<https://catalina-rua.github.io/mathsica-web/>
 
 El sitio se publica con GitHub Pages desde la rama `main`. Cada cambio que se sube a `main` se publica solo, en uno o dos minutos.
 
@@ -15,8 +12,7 @@ El sitio se publica con GitHub Pages desde la rama `main`. Cada cambio que se su
 
 ```
 .
-├── index.html       # Versión 1 de la página
-├── index-v2.html    # Versión 2 de la página
+├── index.html       # Página del semillero
 ├── assets/
 │   ├── logo.png     # Logo del semillero
 │   └── icono.png    # Icono (favicon y barra de navegación)
@@ -25,7 +21,7 @@ El sitio se publica con GitHub Pages desde la rama `main`. Cada cambio que se su
 └── README.md
 ```
 
-Son páginas HTML estáticas: no hay que compilar ni instalar nada. El CSS y el JavaScript están dentro de cada archivo.
+Es una página HTML estática: no hay que compilar ni instalar nada. El CSS y el JavaScript están dentro de `index.html`.
 
 Dependencias externas, cargadas desde CDN:
 
@@ -59,7 +55,7 @@ Recomendaciones:
 - Usa rutas relativas (`assets/logo.png`), no rutas absolutas del disco (`C:\...`), o las imágenes no cargarán en línea.
 - Las imágenes nuevas deben llevar `alt` con una descripción; si son decorativas, `alt=""`.
 - Optimiza las imágenes antes de subirlas (por ejemplo con [Squoosh](https://squoosh.app/)); fotos de menos de 300 KB cargan bien en celular.
-- La versión 2 tiene un recuadro reservado para la foto del grupo: guárdala como `assets/grupo.jpg` y reemplaza el recuadro por la etiqueta `<img>` indicada en el propio HTML.
+- Los datos pendientes aparecen en la página como recuadros amarillos punteados (`<em class="pendiente">`). Reemplázalos por el texto definitivo.
 
 ## Licencia
 
