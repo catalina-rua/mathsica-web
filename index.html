@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathSiCA · Semillero de Investigación · Universidad de Nariño</title>
+<meta name="description" content="MathSiCA: semillero de Matemáticas, Simulación Computacional y Aplicaciones. Universidad de Nariño, grupo de investigación ALTENUA.">
+<link rel="icon" type="image/png" href="assets/icono.png">
+<link rel="apple-touch-icon" href="assets/icono.png">
+<meta name="theme-color" content="#fbf7ef">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="MathSiCA">
+<meta property="og:title" content="MathSiCA · Semillero de Investigación · Universidad de Nariño">
+<meta property="og:url" content="https://catalina-rua.github.io/mathsica-web/">
+<meta property="og:image" content="https://catalina-rua.github.io/mathsica-web/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<style>
+  :root{
+    /* Colores tomados del logo */
+    --ink:#334040;
+    --ink-soft:#5b6a6a;
+    --sky:#aec4cf;
+    --sun:#efc46a;
+    --sage:#7d9b7b;
+    --clay:#df7f5e;
+    --paper:#fbf7ef;
+    --paper-2:#f3ecdf;
+    --white:#ffffff;
+    --radius:22px;
+    --shadow:6px 6px 0 var(--ink);
+    --shadow-sm:4px 4px 0 var(--ink);
+    --border:3px solid var(--ink);
+    --font-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --font-body:"DM Sans", "Segoe UI", system-ui, sans-serif;
+    --font-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font-body); font-size:17px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--font-display); line-height:1.05; margin:0; letter-spacing:-.02em}
+  h2{font-size:clamp(2rem,4.5vw,3.2rem); font-weight:800}
+  h3{font-size:1.35rem; font-weight:700}
+  p{margin:0 0 1em}
+  .wrap{width:min(1160px, 100% - 40px); margin-inline:auto}
+  section{padding:96px 0}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-mono); font-size:.8rem; text-transform:uppercase; letter-spacing:.08em;
+    background:var(--white); border:2px solid var(--ink); border-radius:999px; padding:4px 14px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--clay)}
+  .lead{font-size:1.15rem; color:var(--ink-soft); max-width:60ch}
+
+  /* Marca de contenido pendiente: búsquela y reemplácela */
+  .pendiente{
+    background:repeating-linear-gradient(-45deg, #fff6d6 0 8px, #fdeeb8 8px 16px);
+    border:2px dashed #c9971c; border-radius:8px; padding:0 6px; font-style:normal; color:#6b4f00;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50; background:rgba(251,247,239,.88);
+    backdrop-filter:blur(10px); border-bottom:2px solid transparent; transition:border-color .2s;
+  }
+  .nav.scrolled{border-bottom-color:var(--ink)}
+  .nav .wrap{display:flex; align-items:center; justify-content:space-between; height:72px}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--font-display); font-weight:800; font-size:1.4rem}
+  .brand img{width:40px; height:auto}
+  .nav ul{display:flex; gap:6px; list-style:none; margin:0; padding:0}
+  .nav ul a{text-decoration:none; font-weight:500; padding:8px 14px; border-radius:999px; transition:background .15s}
+  .nav ul a:hover{background:var(--paper-2)}
+  .nav .cta-mini{background:var(--ink); color:var(--paper)!important}
+  .nav .cta-mini:hover{background:var(--clay)!important}
+  .menu-btn{display:none; background:none; border:var(--border); border-radius:12px; padding:6px 10px; font:inherit; font-weight:700; cursor:pointer}
+
+  /* ---------- BOTONES ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:700;
+    padding:14px 24px; border:var(--border); border-radius:16px; box-shadow:var(--shadow-sm);
+    transition:transform .12s, box-shadow .12s; cursor:pointer; font-size:1rem; font-family:var(--font-body)
+  }
+  .btn:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink)}
+  .btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink)}
+  .btn.primary{background:var(--clay); color:var(--white)}
+  .btn.ghost{background:var(--white)}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:56px 0 80px; position:relative; overflow:hidden}
+  .hero .wrap{display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.6rem); font-weight:800}
+  .hero h1 .hl{position:relative; z-index:0}
+  .hero h1 .hl::after{
+    content:""; position:absolute; left:-4px; right:-4px; bottom:.06em; height:.32em;
+    background:var(--sun); z-index:-1; border-radius:6px; transform:rotate(-1deg)
+  }
+  .hero .sub{font-family:var(--font-display); font-weight:500; font-size:1.25rem; margin:22px 0 10px}
+  .hero .actions{display:flex; gap:14px; flex-wrap:wrap; margin-top:30px}
+  .hero-art{position:relative; aspect-ratio:1/1; display:grid; place-items:center}
+  .hero-art .blob{
+    position:absolute; inset:6%; border-radius:42% 58% 55% 45% / 48% 40% 60% 52%;
+    background:var(--paper-2); border:var(--border); animation:morph 14s ease-in-out infinite
+  }
+  .hero-art img{position:relative; width:66%}
+  .sticker{
+    position:absolute; font-family:var(--font-mono); font-weight:500; font-size:1rem;
+    background:var(--white); border:var(--border); border-radius:14px; padding:6px 12px; box-shadow:var(--shadow-sm);
+    animation:float 6s ease-in-out infinite
+  }
+  .sticker.s1{top:2%; left:-2%; background:var(--sky); rotate:-8deg}
+  .sticker.s2{top:-2%; right:-4%; background:var(--sun); rotate:4deg; animation-delay:-2s}
+  .sticker.s3{bottom:12%; left:-4%; background:var(--sage); color:var(--white); rotate:6deg; animation-delay:-4s}
+  .sticker.s4{bottom:0; right:2%; background:var(--clay); color:var(--white); rotate:-5deg; animation-delay:-1s}
+  @keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+  @keyframes morph{
+    0%,100%{border-radius:42% 58% 55% 45% / 48% 40% 60% 52%}
+    50%{border-radius:58% 42% 40% 60% / 40% 58% 42% 60%}
+  }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{background:var(--ink); color:var(--paper); border-block:3px solid var(--ink); overflow:hidden; transform:rotate(-1.2deg); margin:0 -20px}
+  .marquee-track{display:flex; gap:40px; width:max-content; padding:16px 0; animation:scroll 32s linear infinite;
+    font-family:var(--font-display); font-weight:700; font-size:1.5rem; white-space:nowrap}
+  .marquee-track span{display:inline-flex; align-items:center; gap:40px}
+  .marquee-track i{font-style:normal; color:var(--sun)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- NOSOTROS ---------- */
+  .about .wrap{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .stat{border:var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); background:var(--white)}
+  .stat b{display:block; font-family:var(--font-display); font-size:2.6rem; line-height:1; margin-bottom:6px}
+  .stat:nth-child(1){background:var(--sky)}
+  .stat:nth-child(2){background:var(--sun)}
+  .stat:nth-child(3){background:var(--sage); color:var(--white)}
+  .stat:nth-child(4){background:var(--clay); color:var(--white)}
+  .quote{
+    margin-top:28px; padding:22px 26px; border-left:6px solid var(--clay); background:var(--white);
+    border-radius:0 var(--radius) var(--radius) 0; font-family:var(--font-display); font-size:1.3rem; font-weight:500
+  }
+
+  /* ---------- EJES ---------- */
+  .ejes{background:var(--paper-2); border-block:3px solid var(--ink)}
+  .section-head{display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:44px; flex-wrap:wrap}
+  .grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
+  .eje{
+    border:var(--border); border-radius:var(--radius); padding:26px 22px 24px; box-shadow:var(--shadow);
+    transition:transform .2s; position:relative; overflow:hidden; min-height:320px; display:flex; flex-direction:column
+  }
+  .eje:hover{transform:translateY(-6px) rotate(-.6deg)}
+  .eje .ico{
+    width:64px; height:64px; border:var(--border); border-radius:16px; display:grid; place-items:center;
+    background:rgba(255,255,255,.55); margin-bottom:22px
+  }
+  .eje .ico svg{width:38px; height:38px}
+  .eje p{font-size:.98rem; margin-top:10px}
+  .eje .tag{margin-top:auto; font-family:var(--font-mono); font-size:.78rem; opacity:.85}
+  .eje.e1{background:var(--sky)}
+  .eje.e2{background:var(--sun)}
+  .eje.e3{background:var(--sage); color:var(--white)}
+  .eje.e4{background:var(--clay); color:var(--white)}
+  .eje.e3 .ico, .eje.e4 .ico{background:rgba(255,255,255,.2)}
+
+  /* ---------- LAB ---------- */
+  .lab .wrap{display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; align-items:center}
+  .lab-card{background:var(--white); border:var(--border); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
+  .lab-bar{display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:var(--border); background:var(--paper-2); font-family:var(--font-mono); font-size:.85rem}
+  .lab-bar .dot{width:12px; height:12px; border-radius:50%; border:2px solid var(--ink)}
+  .lab-bar .dot:nth-child(1){background:var(--clay)}
+  .lab-bar .dot:nth-child(2){background:var(--sun)}
+  .lab-bar .dot:nth-child(3){background:var(--sage)}
+  .lab-bar span{margin-left:8px}
+  canvas{width:100%; height:300px; display:block}
+  .controls{padding:18px 20px 22px; display:grid; grid-template-columns:1fr 1fr; gap:14px 24px; border-top:2px dashed var(--sky)}
+  .controls label{font-size:.88rem; font-weight:700; display:flex; justify-content:space-between}
+  .controls label output{font-family:var(--font-mono); font-weight:500}
+  input[type=range]{width:100%; accent-color:var(--clay)}
+  .toggle{grid-column:1/-1; display:flex; gap:10px; align-items:center; font-size:.92rem}
+  .toggle input{accent-color:var(--sage); width:18px; height:18px}
+  .eq{font-family:var(--font-mono); background:var(--paper-2); border:2px solid var(--ink); border-radius:12px; padding:12px 16px; margin:18px 0; display:inline-block}
+  .legend{display:flex; gap:18px; flex-wrap:wrap; font-size:.88rem; margin-top:6px}
+  .legend i{display:inline-block; width:22px; height:4px; border-radius:2px; vertical-align:middle; margin-right:6px}
+
+  /* ---------- VALORES ---------- */
+  .valores-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+  .valor{border:var(--border); border-radius:var(--radius); padding:26px; background:var(--white)}
+  .valor .num{font-family:var(--font-display); font-weight:800; font-size:3rem; line-height:1; -webkit-text-stroke:2px var(--ink); color:transparent; margin-bottom:12px}
+  .valor:nth-child(1) .num{color:var(--sky)}
+  .valor:nth-child(2) .num{color:var(--sun)}
+  .valor:nth-child(3) .num{color:var(--sage)}
+  .valor:nth-child(4) .num{color:var(--clay)}
+  .valor:nth-child(5) .num{color:var(--sky)}
+  .valor:nth-child(6) .num{color:var(--sun)}
+  .valor p{margin:10px 0 0; color:var(--ink-soft); font-size:.98rem}
+
+  /* ---------- EQUIPO ---------- */
+  .equipo{background:var(--ink); color:var(--paper)}
+  .equipo .eyebrow{background:transparent; border-color:var(--paper); color:var(--paper)}
+  .equipo .lead{color:#c9d3d3}
+  .team{display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:22px; margin-top:44px}
+  .person, .crew{border:3px solid var(--paper); border-radius:var(--radius); padding:26px; background:#3d4b4b}
+  .avatar{
+    width:96px; height:96px; border-radius:50%; border:3px solid var(--paper); display:grid; place-items:center;
+    font-family:var(--font-display); font-weight:800; font-size:2rem; color:var(--ink); margin-bottom:18px; overflow:hidden
+  }
+  .avatar img{width:100%; height:100%; object-fit:cover}
+  .person:nth-child(1) .avatar{background:var(--sun)}
+  .person:nth-child(2) .avatar{background:var(--sky)}
+  .role{font-family:var(--font-mono); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--sun); margin:6px 0 12px}
+  .person p{font-size:.95rem; color:#c9d3d3; margin:0}
+  .person .pendiente, .crew .pendiente{color:#6b4f00}
+  .chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+  .chip{border:2px solid var(--paper); border-radius:999px; padding:6px 14px; font-weight:700; font-size:.92rem}
+  .chip.c1{background:var(--sky); color:var(--ink)}
+  .chip.c2{background:var(--sage)}
+  .chip.c3{background:var(--clay)}
+
+  /* ---------- ÚNETE ---------- */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin:44px 0}
+  .step{position:relative; border:var(--border); border-radius:var(--radius); padding:30px 24px 24px; background:var(--white); box-shadow:var(--shadow)}
+  .step .n{
+    position:absolute; top:-22px; left:22px; width:44px; height:44px; border-radius:50%; border:var(--border);
+    display:grid; place-items:center; font-family:var(--font-display); font-weight:800; background:var(--sun)
+  }
+  .step:nth-child(2) .n{background:var(--sage); color:var(--white)}
+  .step:nth-child(3) .n{background:var(--clay); color:var(--white)}
+  .step p{margin:10px 0 0; color:var(--ink-soft)}
+  .join-box{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:30px; align-items:center;
+    background:var(--sun); border:var(--border); border-radius:28px; padding:40px; box-shadow:var(--shadow)
+  }
+  .join-box h3{font-size:2rem; font-weight:800}
+  .contact-list{list-style:none; padding:0; margin:0; display:grid; gap:12px}
+  .contact-list li{background:var(--white); border:2px solid var(--ink); border-radius:14px; padding:12px 16px; display:flex; gap:12px; align-items:center}
+  .contact-list b{font-family:var(--font-mono); font-size:.78rem; text-transform:uppercase; min-width:86px}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:50px 0 40px; border-top:3px solid var(--ink)}
+  footer .wrap{display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; align-items:center}
+  footer .brand img{width:52px}
+  footer small{color:var(--ink-soft); display:block; max-width:520px}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important; transition:none!important}
+    .reveal{opacity:1; transform:none}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .hero .wrap, .about .wrap, .lab .wrap, .join-box{grid-template-columns:1fr}
+    .hero-art{max-width:440px; margin:0 auto}
+    .grid4{grid-template-columns:1fr 1fr}
+    .valores-grid, .steps{grid-template-columns:1fr 1fr}
+    .team{grid-template-columns:1fr 1fr}
+    .crew{grid-column:1/-1}
+  }
+  @media (max-width:720px){
+    section{padding:72px 0}
+    .menu-btn{display:block}
+    .nav ul{
+      position:absolute; top:72px; left:0; right:0; flex-direction:column; background:var(--paper);
+      border-bottom:3px solid var(--ink); padding:12px 20px 20px; display:none
+    }
+    .nav ul.open{display:flex}
+    .grid4, .valores-grid, .steps, .team, .stats{grid-template-columns:1fr}
+    .controls{grid-template-columns:1fr}
+    .join-box{padding:28px}
+    .eyebrow{font-size:.7rem}
+    .hero-art{max-width:340px}
+    .sticker{font-size:.8rem}
+    .sticker.s2{right:0}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="assets/icono.png" alt="" width="256" height="229">MathSiCA</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul id="menu">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#ejes">Ejes</a></li>
+      <li><a href="#lab">Mini-lab</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+      <li><a class="cta-mini" href="#unete">¡Únete!</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Semillero de investigación · Universidad de Nariño</span>
+      <h1>Investiga desde el <span class="hl">primer semestre</span>.</h1>
+      <p class="sub">Matemáticas, Simulación Computacional y Aplicaciones</p>
+      <p class="lead">Somos estudiantes de Matemáticas, Biología y Física que se juntan para hacer preguntas, modelarlas, programarlas y llevarlas a la realidad. Sin esperar a los últimos semestres.</p>
+      <div class="actions">
+        <a class="btn primary" href="#unete">Quiero unirme →</a>
+        <a class="btn ghost" href="#ejes">¿Qué hacemos?</a>
+      </div>
+    </div>
+    <div class="hero-art reveal" aria-hidden="true">
+      <div class="blob"></div>
+      <img src="assets/logo.png" alt="Logo de MathSiCA" width="631" height="700">
+      <span class="sticker s1">π ≈ 3.1416</span>
+      <span class="sticker s2">\(\frac{dN}{dt}=rN\left(1-\frac{N}{K}\right)\)</span>
+      <span class="sticker s3">ATCG</span>
+      <span class="sticker s4">&gt;&gt;&gt; run()</span>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Matemáticas <i>✦</i> Biología <i>✦</i> Física <i>✦</i> Simulación <i>✦</i> Modelos <i>✦</i> Código <i>✦</i> Teoría <i>✦</i> Aplicaciones <i>✦</i></span>
+    <span>Matemáticas <i>✦</i> Biología <i>✦</i> Física <i>✦</i> Simulación <i>✦</i> Modelos <i>✦</i> Código <i>✦</i> Teoría <i>✦</i> Aplicaciones <i>✦</i></span>
+  </div>
+</div>
+
+<!-- ================= NOSOTROS ================= -->
+<section class="about" id="nosotros">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">¿Quiénes somos?</span>
+      <h2>Un semillero para aprender a investigar, en equipo.</h2>
+      <p class="lead" style="margin-top:20px">MathSiCA nace en la <strong>Facultad de Ciencias Exactas y Naturales</strong> de la Universidad de Nariño, desde el grupo de investigación <strong>ALTENUA</strong>.</p>
+      <p>Nuestro objetivo es acercar la investigación en <strong>teoría, computación y aplicaciones</strong> a estudiantes desde los semestres iniciales, en un ambiente sano, colaborativo y de unión interdisciplinar: aquí la matemática conversa con la biología y la física.</p>
+      <div class="quote">“La mejor forma de aprender a investigar es investigando, y mejor si es con otros.”</div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>3</b>programas: Lic. en Matemáticas, Biología y Física</div>
+      <div class="stat"><b>1°</b>semestre: desde aquí puedes empezar</div>
+      <div class="stat"><b>4</b>ejes: teoría, modelación, interdisciplina y simulación</div>
+      <div class="stat"><b>∞</b>preguntas por resolver</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EJES ================= -->
+<section class="ejes" id="ejes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Nuestros ejes</span>
+        <h2>Cuatro cuadros,<br>una sola idea.</h2>
+      </div>
+      <p class="lead" style="max-width:42ch">Cada cuadro del logo es una forma de hacer ciencia. En MathSiCA los combinamos.</p>
+    </div>
+    <div class="grid4">
+      <article class="eje e1 reveal">
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M7 12c2-3 5-4 9-4h18"/><path d="M15 8c0 9-2 18-6 24"/><path d="M27 8c-1 8 0 17 3 22 1 2 4 2 5-1"/></svg></div>
+        <h3>Teoría matemática</h3>
+        <p>Las bases que sostienen todo: estructuras, demostraciones y el gusto por entender por qué las cosas funcionan.</p>
+        <span class="tag">// pensar con rigor</span>
+      </article>
+      <article class="eje e2 reveal">
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M8 5v30"/><path d="M4 31h32"/><path d="M8 30c10 0 14-4 18-14 2-5 5-8 9-9"/></svg></div>
+        <h3>Modelación y aplicaciones</h3>
+        <p>Traducir fenómenos reales a ecuaciones: poblaciones, epidemias, movimiento, crecimiento… y ver qué nos dicen.</p>
+        <span class="tag">// del mundo a la ecuación</span>
+      </article>
+      <article class="eje e3 reveal">
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30,4 L29.2,6 L27.1,8 L23.8,10 L20,12 L16.2,14 L12.9,16 L10.8,18 L10,20 L10.8,22 L12.9,24 L16.2,26 L20,28 L23.8,30 L27.1,32 L29.2,34 L30,36"/><path d="M10,4 L10.8,6 L12.9,8 L16.2,10 L20,12 L23.8,14 L27.1,16 L29.2,18 L30,20 L29.2,22 L27.1,24 L23.8,26 L20,28 L16.2,30 L12.9,32 L10.8,34 L10,36"/><path stroke-width="2.4" d="M13.4 7H26.6M13.4 17H26.6M13.4 23H26.6M13.4 33H26.6"/></svg></div>
+        <h3>Puentes interdisciplinares</h3>
+        <p>Biología, física y matemáticas en la misma mesa. Las mejores preguntas aparecen justo en las fronteras.</p>
+        <span class="tag">// bio + física + mate</span>
+      </article>
+      <article class="eje e4 reveal">
+        <div class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><rect x="8" y="7" width="24" height="17" rx="2"/><path d="M4 32l4-6h24l4 6z"/></svg></div>
+        <h3>Simulación computacional</h3>
+        <p>Programar modelos, experimentar con parámetros y visualizar resultados. El computador como laboratorio.</p>
+        <span class="tag">// código que explica</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MINI-LAB ================= -->
+<section class="lab" id="lab">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Mini-lab · pruébalo</span>
+      <h2>Así se ve un día en MathSiCA.</h2>
+      <p class="lead" style="margin-top:20px">Un modelo de crecimiento poblacional (biología), una ecuación diferencial (matemáticas) y una simulación numérica (computación). Mueve los controles.</p>
+      <div class="eq">\[\frac{dN}{dt} = rN\left(1-\frac{N}{K}\right)\]</div>
+      <p><strong>r</strong> es la tasa de crecimiento, <strong>K</strong> la capacidad de carga del ambiente y <strong>N₀</strong> la población inicial. Activa el método de Euler para comparar la solución exacta con una aproximación numérica paso a paso.</p>
+      <div class="legend">
+        <span><i style="background:var(--ink)"></i>Solución exacta</span>
+        <span><i style="background:var(--clay)"></i>Euler (simulación)</span>
+        <span><i style="background:var(--sage)"></i>Capacidad K</span>
+      </div>
+    </div>
+    <div class="lab-card reveal">
+      <div class="lab-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>crecimiento_logistico.py</span></div>
+      <canvas id="chart" aria-label="Gráfica del modelo logístico" role="img"></canvas>
+      <div class="controls">
+        <div><label for="r">Tasa r <output id="rOut"></output></label><input id="r" type="range" min="0.1" max="1.5" step="0.05" value="0.5"></div>
+        <div><label for="K">Capacidad K <output id="KOut"></output></label><input id="K" type="range" min="20" max="100" step="1" value="80"></div>
+        <div><label for="N0">Población N₀ <output id="N0Out"></output></label><input id="N0" type="range" min="1" max="60" step="1" value="5"></div>
+        <div><label for="h">Paso h (Euler) <output id="hOut"></output></label><input id="h" type="range" min="0.2" max="3" step="0.1" value="1.5"></div>
+        <label class="toggle"><input id="euler" type="checkbox" checked> Mostrar simulación con el método de Euler</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VALORES ================= -->
+<section class="valores" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2>Las reglas del semillero.</h2>
+      </div>
+    </div>
+    <div class="valores-grid">
+      <div class="valor reveal"><div class="num">01</div><h3>Empieza ya</h3><p>No necesitas saberlo todo. Llegas desde los primeros semestres y aprendes en el camino.</p></div>
+      <div class="valor reveal"><div class="num">02</div><h3>Pregunta sin miedo</h3><p>Un ambiente sano donde ninguna pregunta es tonta y los errores son parte del proceso.</p></div>
+      <div class="valor reveal"><div class="num">03</div><h3>Mezcla disciplinas</h3><p>Matemáticos, biólogos y físicos aprendiendo los unos de los otros.</p></div>
+      <div class="valor reveal"><div class="num">04</div><h3>Aprende haciendo</h3><p>Leer, modelar, programar y presentar: investigación de verdad, a tu ritmo.</p></div>
+      <div class="valor reveal"><div class="num">05</div><h3>Comparte</h3><p>Lo que aprendes se cuenta: en reuniones, eventos y encuentros de semilleros.</p></div>
+      <div class="valor reveal"><div class="num">06</div><h3>Hazlo en equipo</h3><p>La investigación es colectiva. Aquí nadie avanza solo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EQUIPO ================= -->
+<section class="equipo" id="equipo">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">El equipo</span>
+      <h2>Quienes hacen MathSiCA.</h2>
+      <p class="lead" style="margin-top:18px">Un semillero coordinado por docentes y construido por estudiantes.</p>
+    </div>
+    <div class="team">
+      <article class="person reveal">
+        <div class="avatar">CR</div>
+        <h3>Catalina Rúa</h3>
+        <div class="role">Profesora · Coordinadora</div>
+        <p><em class="pendiente">Área de trabajo y breve bio</em></p>
+      </article>
+      <article class="person reveal">
+        <div class="avatar">JC</div>
+        <h3>John Castillo</h3>
+        <div class="role">Profesor · Coordinador</div>
+        <p><em class="pendiente">Área de trabajo y breve bio</em></p>
+      </article>
+      <article class="crew reveal">
+        <h3>Semilleristas</h3>
+        <p style="color:#c9d3d3; margin-top:10px">Estudiantes de pregrado de tres licenciaturas que comparten curiosidad y ganas de investigar.</p>
+        <div class="chips">
+          <span class="chip c1">Lic. en Matemáticas</span>
+          <span class="chip c2">Biología</span>
+          <span class="chip c3">Física</span>
+        </div>
+        <p style="margin-top:18px"><em class="pendiente">Foto grupal / lista de integrantes</em></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÚNETE ================= -->
+<section class="unete" id="unete">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Únete</span>
+      <h2>¿Te pica la curiosidad?</h2>
+      <p class="lead" style="margin-top:18px">Si estudias Matemáticas, Biología o Física en la Universidad de Nariño, hay un lugar para ti.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="n">1</span><h3>Escríbenos</h3><p>Cuéntanos tu nombre, programa y semestre, y qué te llama la atención.</p></div>
+      <div class="step reveal"><span class="n">2</span><h3>Ven a una reunión</h3><p>Conoce al grupo, escucha lo que estamos trabajando y pregunta lo que quieras.</p></div>
+      <div class="step reveal"><span class="n">3</span><h3>Elige tu reto</h3><p>Súmate a un tema o propón el tuyo. Te acompañamos desde el primer paso.</p></div>
+    </div>
+    <div class="join-box reveal">
+      <div>
+        <h3>Nos reunimos <em class="pendiente">día y hora</em></h3>
+        <p style="margin:12px 0 0; font-size:1.05rem">Lugar: <em class="pendiente">salón / bloque, sede Torobajo</em></p>
+      </div>
+      <ul class="contact-list">
+        <li><b>Correo</b><em class="pendiente">correo@udenar.edu.co</em></li>
+        <li><b>Instagram</b><em class="pendiente">@usuario</em></li>
+        <li><b>Inscripción</b><em class="pendiente">enlace a formulario</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="assets/icono.png" alt="" width="256" height="229">MathSiCA</a>
+    <small>Semillero de Investigación en Matemáticas, Simulación Computacional y Aplicaciones · Grupo de investigación ALTENUA · Facultad de Ciencias Exactas y Naturales · Universidad de Nariño, Pasto, Colombia.</small>
+  </div>
+</footer>
+
+<script>
+  // Menú móvil y sombra del nav
+  const nav = document.getElementById('nav');
+  const menuBtn = document.getElementById('menuBtn');
+  const menu = document.getElementById('menu');
+  menuBtn.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), {passive:true});
+
+  // Aparición al hacer scroll
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i) => { el.style.transitionDelay = (i%4)*70 + 'ms'; io.observe(el); });
+
+  // Mini-lab: modelo logístico
+  const css = getComputedStyle(document.documentElement);
+  const C = { ink:css.getPropertyValue('--ink').trim(), clay:css.getPropertyValue('--clay').trim(),
+              sage:css.getPropertyValue('--sage').trim(), grid:'#e6e0d4', soft:'#8a9696' };
+  const canvas = document.getElementById('chart');
+  const ctx = canvas.getContext('2d');
+  const ids = ['r','K','N0','h'];
+  const inp = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+  const euler = document.getElementById('euler');
+  const T = 30, YMAX = 110;
+
+  function draw(){
+    const v = Object.fromEntries(ids.map(id => [id, parseFloat(inp[id].value)]));
+    ids.forEach(id => document.getElementById(id+'Out').textContent = v[id]);
+    const dpr = devicePixelRatio || 1;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const pad = {l:40, r:16, t:18, b:30};
+    const X = t => pad.l + (t/T)*(w-pad.l-pad.r);
+    const Y = n => h - pad.b - (n/YMAX)*(h-pad.t-pad.b);
+    ctx.clearRect(0,0,w,h);
+
+    // cuadrícula y ejes
+    ctx.font = '12px "JetBrains Mono", monospace'; ctx.fillStyle = C.soft; ctx.lineWidth = 1;
+    for (let n=0; n<=100; n+=25){ ctx.strokeStyle=C.grid; ctx.beginPath(); ctx.moveTo(pad.l,Y(n)); ctx.lineTo(w-pad.r,Y(n)); ctx.stroke(); ctx.fillText(n, 8, Y(n)+4); }
+    for (let t=0; t<=T; t+=5){ ctx.fillText(t, X(t)-6, h-10); }
+    ctx.fillText('t', w-pad.r-8, h-pad.b-6);
+
+    // capacidad K
+    ctx.setLineDash([6,6]); ctx.strokeStyle=C.sage; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(pad.l,Y(v.K)); ctx.lineTo(w-pad.r,Y(v.K)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle=C.sage; ctx.fillText('K = '+v.K, w-pad.r-62, Y(v.K)-6);
+
+    // solución exacta
+    const N = t => v.K / (1 + ((v.K - v.N0)/v.N0) * Math.exp(-v.r*t));
+    ctx.strokeStyle=C.ink; ctx.lineWidth=3.5; ctx.lineJoin='round'; ctx.beginPath();
+    for (let i=0; i<=300; i++){ const t=i/300*T; i ? ctx.lineTo(X(t),Y(N(t))) : ctx.moveTo(X(t),Y(N(t))); }
+    ctx.stroke();
+
+    // método de Euler
+    if (euler.checked){
+      let n = v.N0; const pts = [[0,n]];
+      for (let t=v.h; t<=T+1e-9; t+=v.h){ n = n + v.h*v.r*n*(1-n/v.K); pts.push([t,n]); }
+      ctx.strokeStyle=C.clay; ctx.lineWidth=2; ctx.beginPath();
+      pts.forEach(([t,n],i) => { const y=Y(Math.max(-5,Math.min(YMAX,n))); i ? ctx.lineTo(X(t),y) : ctx.moveTo(X(t),y); }); ctx.stroke();
+      pts.forEach(([t,n]) => { if(n<0||n>YMAX) return; ctx.fillStyle=C.clay; ctx.strokeStyle=C.ink; ctx.lineWidth=1.5;
+        ctx.beginPath(); ctx.arc(X(t),Y(n),4.5,0,Math.PI*2); ctx.fill(); ctx.stroke(); });
+    }
+  }
+  ids.forEach(id => inp[id].addEventListener('input', draw));
+  euler.addEventListener('change', draw);
+  addEventListener('resize', draw);
+  document.fonts ? document.fonts.ready.then(draw) : draw();
+  draw();
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.renderMathInElement) renderMathInElement(document.body, {
+      delimiters: [{left:'\\(', right:'\\)', display:false}, {left:'\\[', right:'\\]', display:true}],
+      throwOnError: false
+    });
+  });
+</script>
+</body>
+</html>

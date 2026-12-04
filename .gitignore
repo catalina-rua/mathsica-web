@@ -1,0 +1,14 @@
+# Respaldos locales (el historial de git ya guarda las versiones anteriores)
+respaldo-antes-latex/
+*.bak
+*.tmp
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+*.swp
